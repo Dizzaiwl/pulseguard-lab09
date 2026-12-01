@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseGuard — Real-Time Server &amp; Config Monitoring for DevOps</title>
+  <meta name="description" content="PulseGuard monitors server uptime, SSL certificates, and configuration leaks in real time for developers and small IT teams. Start free in 2 minutes.">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <!-- Open Graph tags for messenger preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PulseGuard — Real-Time Server &amp; Config Monitoring">
+  <meta property="og:description" content="Instant alerts on downtime, expired SSL, and misconfigurations. Compare Free, Pro, and Team plans.">
+  <meta property="og:image" content="hero.webp">
+  <meta property="og:url" content="https://username.github.io/pulseguard-lab09/">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f4f6f9;
+      --surface: #ffffff;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --border: #d1d5db;
+      --accent-bg: #eff6ff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --bg-alt: #1e293b;
+        --surface: #1e293b;
+        --text: #f8fafc;
+        --text-muted: #cbd5e1;
+        --primary: #60a5fa;
+        --primary-hover: #93c5fd;
+        --border: #334155;
+        --accent-bg: #172554;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 4px;
+    }
+
+    nav a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn { color: #0f172a; }
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .hero {
+      padding: 64px 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 65ch;
+      margin-bottom: 24px;
+      font-size: 1.1rem;
+    }
+
+    .hero img, .card img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    section { padding: 64px 0; }
+    .alt-bg { background: var(--bg-alt); }
+
+    h2 {
+      font-size: 1.875rem;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      max-width: 65ch;
+      margin: 0 auto 40px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card h3 { font-size: 1.25rem; }
+    .card p { color: var(--text-muted); max-width: 65ch; }
+
+    .pricing-featured {
+      border: 2px solid var(--primary);
+      background: var(--accent-bg);
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .price span {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .plan-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .form-box {
+      max-width: 540px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    label { font-weight: 600; font-size: 0.95rem; }
+
+    input, select, textarea {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .privacy-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo">PulseGuard</a>
+      <nav aria-label="Primary navigation">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Start Free</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero">
+      <div>
+        <h1>Catch Server Outages &amp; Config Leaks Before Users Do</h1>
+        <p>PulseGuard checks your API endpoints, SSL certificates, and public environment files every 30 seconds — with instant alerts in Telegram and Slack.</p>
+        <a href="#pricing" class="btn">Start Free Trial</a>
+      </div>
+      <div>
+        <img src="hero.webp" width="600" height="400" alt="PulseGuard real-time dashboard showing 99.98% server uptime and latency metrics">
+      </div>
+    </section>
+
+    <section id="features" class="alt-bg">
+      <div class="container">
+        <h2>Core Capabilities</h2>
+        <p class="section-subtitle">Lightweight observability built specifically for small development teams and solo founders.</p>
+        <div class="grid-3">
+          <article class="card">
+            <img src="feature1.webp" width="400" height="240" alt="HTTP and SSL status check monitor alert screen">
+            <h3>30-Second Uptime Checks</h3>
+            <p>Global probes verify HTTP status codes, response latency, and SSL expiration dates around the clock.</p>
+          </article>
+          <article class="card">
+            <img src="feature2.webp" width="400" height="240" alt="Security scanner detecting exposed .env and config files">
+            <h3>Config Leak Scanner</h3>
+            <p>Automated checks detect accidentally exposed .env files, open ports, and weak TLS headers.</p>
+          </article>
+          <article class="card">
+            <h3>Zero-Noise Alerts</h3>
+            <p>Multi-region confirmation eliminates false positives before sending notifications to Telegram, Slack, or email.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="container">
+      <h2>How It Works</h2>
+      <p class="section-subtitle">Connect your infrastructure in under two minutes without installing heavy agents.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Add Your Endpoint</h3>
+          <p>Paste your domain or API URL and select check intervals from 30 seconds to 5 minutes.</p>
+        </div>
+        <div class="card">
+          <h3>2. Connect Messenger</h3>
+          <p>Link your Telegram bot or Slack webhook to route critical alerts directly to your on-call engineer.</p>
+        </div>
+        <div class="card">
+          <h3>3. Stay Protected</h3>
+          <p>Receive incident timelines, root-cause diagnostics, and weekly uptime reports automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="alt-bg">
+      <div class="container">
+        <h2>Transparent Pricing Plans</h2>
+        <p class="section-subtitle">Start with our free tier and upgrade only when your infrastructure grows.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Starter Free</h3>
+            <div class="price">$0 <span>/ month</span></div>
+            <ul class="plan-list">
+              <li>✓ Up to 5 monitors</li>
+              <li>✓ 3-minute check interval</li>
+              <li>✓ Email &amp; Telegram alerts</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Choose Free</a>
+          </div>
+
+          <div class="card pricing-featured">
+            <h3>Pro Startup (Recommended)</h3>
+            <div class="price">$19 <span>/ month</span></div>
+            <ul class="plan-list">
+              <li>✓ Up to 50 monitors</li>
+              <li>✓ 30-second check interval</li>
+              <li>✓ SSL &amp; Config Leak Scanner</li>
+              <li>✓ Public status page</li>
+            </ul>
+            <a href="#contact" class="btn">Start 14-Day Trial</a>
+          </div>
+
+          <div class="card">
+            <h3>Team Scale</h3>
+            <div class="price">$49 <span>/ month</span></div>
+            <ul class="plan-list">
+              <li>✓ Unlimited monitors</li>
+              <li>✓ 10-second check interval</li>
+              <li>✓ 10 team seats &amp; RBAC</li>
+              <li>✓ Priority incident support</li>
+            </ul>
+            <a href="#contact" class="btn btn-outline">Request Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="container">
+      <h2>Activate Your Workspace</h2>
+      <p class="section-subtitle">Leave your work email and chosen plan — we will send your workspace invite immediately.</p>
+      <div class="form-box">
+        <form action="https://formspree.io/f/your-form-id" method="POST">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" required placeholder="Alex Kim">
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" required placeholder="alex@startup.io">
+          </div>
+          <div class="form-group">
+            <label for="plan">Selected Tariff Plan</label>
+            <select id="plan" name="plan">
+              <option value="free">Starter Free ($0/mo)</option>
+              <option value="pro" selected>Pro Startup ($19/mo)</option>
+              <option value="team">Team Scale ($49/mo)</option>
+            </select>
+          </div>
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <button type="submit" class="btn" style="width: 100%;">Create Workspace</button>
+          <p class="privacy-note">
+            Privacy notice: By submitting this form, you agree that we collect your name, email address, and selected plan solely to provision your PulseGuard account and send service notifications over HTTPS in accordance with the Law of the Republic of Kazakhstan "On Personal Data and Their Protection".
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 PulseGuard Technologies. All rights reserved. | Data transmitted securely via HTTPS.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
